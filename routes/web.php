@@ -160,6 +160,14 @@ $router->post("/admin/opening-hours", function () use ($adminOpeningHourControll
     $adminOpeningHourController->update();
 });
 
+$router->get("/contact", function () use ($contactController) {
+    $contactController->index();
+});
+
+$router->post("/contact", function () use ($contactController) {
+    $contactController->submit();
+});
+
 $router->notFound(function () {
     echo "<h1>404</h1>";
     echo "<p>Page not found.</p>";

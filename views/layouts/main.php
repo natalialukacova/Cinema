@@ -44,7 +44,13 @@ $basePath = rtrim(
         ENT_QUOTES,
         "UTF-8"
     ) ?>">News</a>
-    
+
+    <a href="<?= htmlspecialchars(
+        $basePath . "/contact",
+        ENT_QUOTES,
+        "UTF-8"
+    ) ?>">Contact</a>
+
     <?php if (isset($_SESSION["user_id"])): ?>
 
         <a href="<?= htmlspecialchars(

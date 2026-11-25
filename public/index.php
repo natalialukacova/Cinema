@@ -35,6 +35,9 @@ use App\Controllers\Admin\AdminCompanyController;
 use App\Repositories\OpeningHourRepository;
 use App\Services\OpeningHourService;
 use App\Controllers\Admin\AdminOpeningHourController;
+use App\Services\EmailService;
+use App\Services\ContactService;
+use App\Controllers\Website\ContactController;
 
 session_set_cookie_params([
     "httponly" => true,
@@ -50,13 +53,17 @@ require_once __DIR__
 
 Autoloader::register();
 
+require_once __DIR__ . "/../vendor/autoload.php";
+
 $config = require __DIR__ . "/../config/database.php";
 
 try {
     $database = new Database($config);
     $pdo = $database->getConnection();
 } catch (PDOException $error) {
-    die("Database connection failed: " . $error->getMessage());
+    error_log($error->getMessage());
+    http_response_code(500);
+    exit("Database connection failed.");
 }
 
 // Repositories
@@ -98,6 +105,15 @@ $adminShowingService = new AdminShowingService(
 $newsService = new NewsService($newsRepository);
 
 $companyService = new CompanyService($companyRepository);
+
+$mailConfig = require __DIR__ . "/../config/mail.php";
+
+$emailService = new EmailService($mailConfig);
+
+$contactService = new ContactService(
+    $companyService,
+    $emailService
+);
 
 $openingHourService = new OpeningHourService(
     $openingHourRepository,
@@ -146,6 +162,8 @@ $adminCompanyController = new AdminCompanyController(
     $companyService,
     $adminGuard
 );
+
+$contactController = new ContactController($contactService);
 
 $adminOpeningHourController = new AdminOpeningHourController(
     $openingHourService,
