@@ -5,28 +5,22 @@ namespace App\Models;
 class Invoice
 {
     public function __construct(
-        private int $invoiceID,
-        private int $bookingID,
         private int $invoiceNumber,
+        private int $bookingID,
         private string $issuedAt,
         private string $totalAmount,
         private string $status
     ) {
     }
 
-    public function getInvoiceID(): int
+    public function getInvoiceNumber(): int
     {
-        return $this->invoiceID;
+        return $this->invoiceNumber;
     }
 
     public function getBookingID(): int
     {
         return $this->bookingID;
-    }
-
-    public function getInvoiceNumber(): int
-    {
-        return $this->invoiceNumber;
     }
 
     public function getIssuedAt(): string

@@ -239,14 +239,13 @@ CREATE TABLE Payment
 
 CREATE TABLE Invoice
 (
-    invoiceID INT NOT NULL AUTO_INCREMENT,
+    invoiceNumber INT NOT NULL AUTO_INCREMENT,
     bookingID INT NOT NULL,
-    invoiceNumber INT NOT NULL UNIQUE,
     issuedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     totalAmount DECIMAL(10, 2) NOT NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'issued',
 
-    PRIMARY KEY (invoiceID),
+    PRIMARY KEY (invoiceNumber),
 
     UNIQUE (bookingID),
 

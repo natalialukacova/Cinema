@@ -67,7 +67,6 @@ class InvoiceRepository implements InvoiceRepositoryInterface
     {
         $statement = $this->connection->prepare(
             "SELECT
-                invoiceID,
                 bookingID,
                 invoiceNumber,
                 issuedAt,
@@ -92,12 +91,10 @@ class InvoiceRepository implements InvoiceRepositoryInterface
         $statement = $this->connection->prepare(
             "INSERT INTO Invoice (
                 bookingID,
-                invoiceNumber,
                 totalAmount,
                 status
             )
             SELECT
-                b.bookingID,
                 b.bookingID,
                 b.totalPrice,
                 'issued'
@@ -121,9 +118,8 @@ class InvoiceRepository implements InvoiceRepositoryInterface
     {
         // Convert database row into an Invoice object
         return new Invoice(
-            (int) $row["invoiceID"],
-            (int) $row["bookingID"],
             (int) $row["invoiceNumber"],
+            (int) $row["bookingID"],
             $row["issuedAt"],
             (string) $row["totalAmount"],
             $row["status"]
