@@ -38,6 +38,9 @@ use App\Controllers\Admin\AdminOpeningHourController;
 use App\Services\EmailService;
 use App\Services\ContactService;
 use App\Controllers\Website\ContactController;
+use App\Repositories\InvoiceRepository;
+use App\Services\InvoiceService;
+use App\Controllers\Admin\AdminInvoiceController;
 
 session_set_cookie_params([
     "httponly" => true,
@@ -76,6 +79,7 @@ $adminRepository = new AdminRepository($pdo);
 $newsRepository = new NewsRepository($pdo);
 $companyRepository = new CompanyRepository($pdo);
 $openingHourRepository = new OpeningHourRepository($pdo);
+$invoiceRepository = new InvoiceRepository($pdo);
 
 // Services
 $movieService = new MovieService(
@@ -119,6 +123,8 @@ $openingHourService = new OpeningHourService(
     $openingHourRepository,
     $companyRepository
 );
+
+$invoiceService = new InvoiceService($invoiceRepository);
 
 // Controllers
 $homeController = new HomeController(
@@ -167,6 +173,11 @@ $contactController = new ContactController($contactService);
 
 $adminOpeningHourController = new AdminOpeningHourController(
     $openingHourService,
+    $adminGuard
+);
+
+$adminInvoiceController = new AdminInvoiceController(
+    $invoiceService,
     $adminGuard
 );
 

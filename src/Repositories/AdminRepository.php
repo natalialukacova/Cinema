@@ -69,6 +69,8 @@ class AdminRepository implements AdminRepositoryInterface
                 s.startDateTime,
                 v.name AS venueName,
 
+                i.invoiceNumber,
+
                 (
                     SELECT COUNT(*)
                     FROM BookingSeat bs
@@ -84,6 +86,9 @@ class AdminRepository implements AdminRepositoryInterface
                 ON s.movieID = m.movieID
              JOIN Venue v
                 ON s.venueID = v.venueID
+
+            LEFT JOIN Invoice i
+                ON i.bookingID = b.bookingID
 
              ORDER BY b.bookedAt DESC, b.bookingID DESC"
         );

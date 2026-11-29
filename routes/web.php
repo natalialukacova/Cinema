@@ -168,6 +168,10 @@ $router->post("/contact", function () use ($contactController) {
     $contactController->submit();
 });
 
+$router->get("/admin/invoices", function () use ($adminInvoiceController) {
+    $adminInvoiceController->show();
+});
+
 $router->notFound(function () {
     echo "<h1>404</h1>";
     echo "<p>Page not found.</p>";

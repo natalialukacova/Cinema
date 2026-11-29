@@ -17,6 +17,7 @@
                     <th>Tickets</th>
                     <th>Total</th>
                     <th>Status</th>
+                    <th>Invoice</th>
                 </tr>
             </thead>
 
@@ -86,6 +87,22 @@
                                 ENT_QUOTES,
                                 "UTF-8"
                             ) ?>
+                        </td>
+
+                        <td>
+                            <?php if ($booking["invoiceNumber"] !== null): ?>
+                                <a href="<?= htmlspecialchars(
+                                    rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/\\")
+                                    . "/admin/invoices?bookingID="
+                                    . (int) $booking["bookingID"],
+                                    ENT_QUOTES,
+                                    "UTF-8"
+                                ) ?>">
+                                    View Invoice
+                                </a>
+                            <?php else: ?>
+                                No invoice
+                            <?php endif; ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
