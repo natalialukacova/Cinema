@@ -172,6 +172,10 @@ $router->get("/admin/invoices", function () use ($adminInvoiceController) {
     $adminInvoiceController->show();
 });
 
+$router->get("/my-bookings/invoice", function () use ($customerInvoiceController) {
+    $customerInvoiceController->show();
+});
+
 $router->notFound(function () {
     echo "<h1>404</h1>";
     echo "<p>Page not found.</p>";

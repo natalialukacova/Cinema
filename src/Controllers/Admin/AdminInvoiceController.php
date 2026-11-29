@@ -48,11 +48,13 @@ class AdminInvoiceController
         }
 
         View::render(
-            "pages/admin/invoices/invoice-details",
+            "pages/invoices/invoice-details",
             [
                 "title" => "Invoice",
                 "invoice" => $invoice,
-                "booking" => $booking
+                "booking" => $booking,
+                "backPath" => "/admin/bookings",
+                "backLabel" => "Back to Bookings"
             ]
         );
     }

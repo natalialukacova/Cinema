@@ -41,6 +41,7 @@ use App\Controllers\Website\ContactController;
 use App\Repositories\InvoiceRepository;
 use App\Services\InvoiceService;
 use App\Controllers\Admin\AdminInvoiceController;
+use App\Controllers\Website\CustomerInvoiceController;
 
 session_set_cookie_params([
     "httponly" => true,
@@ -181,6 +182,10 @@ $adminInvoiceController = new AdminInvoiceController(
     $adminGuard
 );
 
+$customerInvoiceController = new CustomerInvoiceController(
+    $invoiceService,
+    $bookingService
+);
 
 $basePath = rtrim(
     dirname($_SERVER["SCRIPT_NAME"]),

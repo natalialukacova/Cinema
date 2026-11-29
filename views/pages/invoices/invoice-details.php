@@ -82,8 +82,8 @@ $escape = fn($value): string => htmlspecialchars(
             Print / Save as PDF
         </button>
 
-        <a href="<?= $escape($basePath . "/admin/bookings") ?>">
-            Back to Bookings
+        <a href="<?= $escape($basePath . $backPath) ?>">
+            <?= $escape($backLabel) ?>
         </a>
     </div>
 </main>
