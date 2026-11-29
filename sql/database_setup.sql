@@ -258,3 +258,19 @@ CREATE TABLE Invoice
         status IN ('issued', 'paid', 'cancelled')
     )
 );
+
+-- Automatically create an invoice for a confirmed booking
+
+CREATE TRIGGER create_invoice_after_booking
+AFTER INSERT ON Booking
+FOR EACH ROW
+INSERT INTO Invoice (
+    bookingID,
+    totalAmount,
+    status
+)
+SELECT
+    NEW.bookingID,
+    NEW.totalPrice,
+    'issued'
+WHERE NEW.status = 'confirmed';
