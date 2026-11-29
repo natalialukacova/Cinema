@@ -4,7 +4,6 @@ namespace App\Repositories;
 
 use App\Interfaces\InvoiceRepositoryInterface;
 use App\Models\Invoice;
-use DomainException;
 use PDO;
 
 class InvoiceRepository implements InvoiceRepositoryInterface
@@ -83,35 +82,6 @@ class InvoiceRepository implements InvoiceRepositoryInterface
         $row = $statement->fetch(PDO::FETCH_ASSOC);
 
         return $row ? $this->mapRowToInvoice($row) : null;
-    }
-
-    // Create an invoice using data already saved in Booking
-    public function createForBooking(int $bookingID): void
-    {
-        $statement = $this->connection->prepare(
-            "INSERT INTO Invoice (
-                bookingID,
-                totalAmount,
-                status
-            )
-            SELECT
-                b.bookingID,
-                b.totalPrice,
-                'issued'
-            FROM Booking b
-            WHERE b.bookingID = :bookingID
-              AND b.status IN ('confirmed', 'completed')"
-        );
-
-        $statement->execute([
-            "bookingID" => $bookingID
-        ]);
-
-        if ($statement->rowCount() !== 1) {
-            throw new DomainException(
-                "Booking is not eligible for an invoice."
-            );
-        }
     }
 
     private function mapRowToInvoice(array $row): Invoice
