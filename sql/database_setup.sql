@@ -259,6 +259,7 @@ CREATE TABLE Invoice
     )
 );
 
+
 -- Automatically create an invoice for a confirmed booking
 
 CREATE TRIGGER create_invoice_after_booking
@@ -274,3 +275,29 @@ SELECT
     NEW.totalPrice,
     'issued'
 WHERE NEW.status = 'confirmed';
+
+
+-- Ensure booked seats belong to the showing venue
+
+DELIMITER $$
+
+CREATE TRIGGER validate_booking_seat_venue
+BEFORE INSERT ON BookingSeat
+FOR EACH ROW
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM Booking b
+        JOIN Showing s
+            ON b.showingID = s.showingID
+        JOIN Seat se
+            ON se.seatID = NEW.seatID
+        WHERE b.bookingID = NEW.bookingID
+          AND s.venueID = se.venueID
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Seat does not belong to the showing venue.';
+    END IF;
+END$$
+
+DELIMITER ;
