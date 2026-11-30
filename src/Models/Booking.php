@@ -15,7 +15,8 @@ class Booking
         private string $movieTitle,
         private string $venueName,
         private int $ticketCount,
-        private array $seats = []
+        private array $seats = [],
+        private ?int $invoiceNumber = null
     ) {
     }
 
@@ -72,5 +73,10 @@ class Booking
     public function getSeats(): array
     {
         return $this->seats;
+    }
+
+    public function getInvoiceNumber(): ?int
+    {
+        return $this->invoiceNumber;
     }
 }

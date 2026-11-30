@@ -70,6 +70,19 @@
                 ) ?>">
                     View Booking
                 </a>
+
+                <?php if ($booking->getInvoiceNumber() !== null): ?>
+                    <a href="<?= htmlspecialchars(
+                        rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/\\")
+                        . "/my-bookings/invoice?bookingID="
+                        . (int) $booking->getBookingID(),
+                        ENT_QUOTES,
+                        "UTF-8"
+                    ) ?>">
+                        View Invoice
+                    </a>
+                <?php endif; ?>
+
             </article>
 
             <hr>

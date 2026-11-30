@@ -230,15 +230,21 @@ class BookingRepository implements BookingRepositoryInterface
                 s.startDateTime,
                 m.title AS movieTitle,
                 v.name AS venueName,
+                i.invoiceNumber,
+
                 (
                     SELECT COUNT(*)
                     FROM BookingSeat bs
                     WHERE bs.bookingID = b.bookingID
                 ) AS ticketCount
+
             FROM Booking b
             JOIN Showing s ON b.showingID = s.showingID
             JOIN Movie m ON s.movieID = m.movieID
             JOIN Venue v ON s.venueID = v.venueID
+
+            LEFT JOIN Invoice i ON i.bookingID = b.bookingID
+
             WHERE b.userID = :userID
             ORDER BY b.bookedAt DESC, b.bookingID DESC"
         );
@@ -266,7 +272,10 @@ class BookingRepository implements BookingRepositoryInterface
             $row["movieTitle"],
             $row["venueName"],
             (int) $row["ticketCount"],
-            $row["seats"] ?? []
+            $row["seats"] ?? [],
+            isset($row["invoiceNumber"])
+                ? (int) $row["invoiceNumber"]
+                : null
         );
     }
 
