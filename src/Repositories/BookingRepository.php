@@ -180,11 +180,16 @@ class BookingRepository implements BookingRepositoryInterface
                 b.*,
                 s.startDateTime,
                 m.title AS movieTitle,
-                v.name AS venueName
+                v.name AS venueName,
+                i.invoiceNumber
+
             FROM Booking b
             JOIN Showing s ON b.showingID = s.showingID
             JOIN Movie m ON s.movieID = m.movieID
             JOIN Venue v ON s.venueID = v.venueID
+
+            LEFT JOIN Invoice i ON i.bookingID = b.bookingID
+
             WHERE b.bookingID = :bookingID
             AND b.userID = :userID"
         );

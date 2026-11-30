@@ -75,7 +75,7 @@ $escape = fn($value): string => htmlspecialchars(
         </tr>
     </table>
 
-    <p>Payment is not confirmed unless recorded separately.</p>
+    <p><strong>Payment Method:</strong> Pay at Cinema</p>
 
     <div class="invoice-actions">
         <button type="button" onclick="window.print()">
