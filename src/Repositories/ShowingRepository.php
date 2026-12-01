@@ -42,17 +42,12 @@ class ShowingRepository implements ShowingRepositoryInterface
     public function findUpcomingAll(): array
     {
         $statement = $this->connection->query(
-            "SELECT
-                s.*,
-                m.title AS movieTitle,
-                v.name AS venueName
-            FROM Showing s
-            JOIN Movie m ON m.movieID = s.movieID
-            JOIN Venue v ON v.venueID = s.venueID
-            WHERE s.status = 'scheduled'
-            AND s.startDateTime >= NOW()
-            AND v.isActive = 1
-            ORDER BY s.startDateTime ASC"
+            "SELECT *
+            FROM ShowingAvailabilityView
+            WHERE status = 'scheduled'
+            AND startDateTime >= NOW()
+            AND venueIsActive = 1
+            ORDER BY startDateTime ASC"
         );
 
         return $this->mapRowsToShowings(
@@ -255,7 +250,10 @@ class ShowingRepository implements ShowingRepositoryInterface
             (bool) $row["isPremiere"],
             $row["status"],
             $row["movieTitle"] ?? null,
-            $row["venueName"] ?? null
+            $row["venueName"] ?? null,
+            isset($row["availableSeats"])
+                ? (int) $row["availableSeats"]
+                : null
         );
     }
 

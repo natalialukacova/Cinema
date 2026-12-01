@@ -13,7 +13,8 @@ class Showing
         private bool $isPremiere,
         private string $status,
         private ?string $movieTitle = null,
-        private ?string $venueName = null
+        private ?string $venueName = null,
+        private ?int $availableSeats = null
     ) {
     }
 
@@ -60,5 +61,10 @@ class Showing
     public function getVenueName(): ?string
     {
         return $this->venueName;
+    }
+
+    public function getAvailableSeats(): ?int
+    {
+        return $this->availableSeats;
     }
 }

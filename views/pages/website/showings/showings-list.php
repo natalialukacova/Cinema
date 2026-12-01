@@ -40,6 +40,13 @@
                     ) ?> DKK
                 </p>
 
+                <?php if ($showing->getAvailableSeats() !== null): ?>
+                    <p>
+                        Available seats:
+                        <?= (int) $showing->getAvailableSeats() ?>
+                    </p>
+                <?php endif; ?>
+
                 <a href="<?= htmlspecialchars(
                     rtrim(
                         dirname($_SERVER["SCRIPT_NAME"]),
