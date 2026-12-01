@@ -338,3 +338,44 @@ JOIN Venue v
     ON s.venueID = v.venueID
 LEFT JOIN Invoice i
     ON i.bookingID = b.bookingID;
+
+
+-- Calculate seat availability for each showing
+CREATE VIEW ShowingAvailabilityView AS
+SELECT
+    availability.*,
+    availability.totalSeats - availability.bookedSeats AS availableSeats
+
+FROM (
+    SELECT
+        s.showingID,
+        s.movieID,
+        s.venueID,
+        s.startDateTime,
+        s.basePrice,
+        s.isPremiere,
+        s.status,
+
+        m.title AS movieTitle,
+        v.name AS venueName,
+        v.isActive AS venueIsActive,
+
+        (
+            SELECT COUNT(*)
+            FROM Seat se
+            WHERE se.venueID = s.venueID
+        ) AS totalSeats,
+
+        (
+            SELECT COUNT(*)
+            FROM Booking b
+            JOIN BookingSeat bs
+                ON bs.bookingID = b.bookingID
+            WHERE b.showingID = s.showingID
+              AND b.status IN ('confirmed', 'completed')
+        ) AS bookedSeats
+
+    FROM Showing s
+    JOIN Movie m ON m.movieID = s.movieID
+    JOIN Venue v ON v.venueID = s.venueID
+) AS availability;
