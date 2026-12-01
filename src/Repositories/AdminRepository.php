@@ -55,42 +55,9 @@ class AdminRepository implements AdminRepositoryInterface
     public function findAllBookings(): array
     {
         $statement = $this->pdo->query(
-            "SELECT
-                b.bookingID,
-                b.bookedAt,
-                b.status,
-                b.totalPrice,
-
-                u.firstName,
-                u.lastName,
-                u.email,
-
-                m.title AS movieTitle,
-                s.startDateTime,
-                v.name AS venueName,
-
-                i.invoiceNumber,
-
-                (
-                    SELECT COUNT(*)
-                    FROM BookingSeat bs
-                    WHERE bs.bookingID = b.bookingID
-                ) AS ticketCount
-
-             FROM Booking b
-             JOIN UserAccount u
-                ON b.userID = u.userID
-             JOIN Showing s
-                ON b.showingID = s.showingID
-             JOIN Movie m
-                ON s.movieID = m.movieID
-             JOIN Venue v
-                ON s.venueID = v.venueID
-
-            LEFT JOIN Invoice i
-                ON i.bookingID = b.bookingID
-
-             ORDER BY b.bookedAt DESC, b.bookingID DESC"
+            "SELECT *
+            FROM BookingOverviewView
+            ORDER BY bookedAt DESC, bookingID DESC"
         );
 
         return $statement->fetchAll(PDO::FETCH_ASSOC);
