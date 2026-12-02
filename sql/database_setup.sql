@@ -7,6 +7,20 @@ CREATE DATABASE cinema_project;
 USE cinema_project;
 
 
+-- Store company addresses in separate fields
+CREATE TABLE Address
+(
+    addressID INT NOT NULL AUTO_INCREMENT,
+    street VARCHAR(150) NOT NULL,
+    houseNumber VARCHAR(20),
+    postalCode VARCHAR(20) NOT NULL,
+    city VARCHAR(100) NOT NULL,
+    country VARCHAR(100) NOT NULL,
+
+    PRIMARY KEY (addressID)
+);
+
+
 -- Store the company information displayed on the website
 
 CREATE TABLE Company
@@ -23,21 +37,6 @@ CREATE TABLE Company
 
     FOREIGN KEY (addressID)
         REFERENCES Address (addressID)
-);
-
-
-
--- Store company addresses in separate fields
-CREATE TABLE Address
-(
-    addressID INT NOT NULL AUTO_INCREMENT,
-    street VARCHAR(150) NOT NULL,
-    houseNumber VARCHAR(20),
-    postalCode VARCHAR(20) NOT NULL,
-    city VARCHAR(100) NOT NULL,
-    country VARCHAR(100) NOT NULL,
-
-    PRIMARY KEY (addressID)
 );
 
 
