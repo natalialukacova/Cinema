@@ -17,8 +17,27 @@ CREATE TABLE Company
     email VARCHAR(190) NOT NULL UNIQUE,
     phone VARCHAR(30),
     address VARCHAR(255),
+    addressID INT NULL,
 
-    PRIMARY KEY (companyID)
+    PRIMARY KEY (companyID),
+
+    FOREIGN KEY (addressID)
+        REFERENCES Address (addressID)
+);
+
+
+
+-- Store company addresses in separate fields
+CREATE TABLE Address
+(
+    addressID INT NOT NULL AUTO_INCREMENT,
+    street VARCHAR(150) NOT NULL,
+    houseNumber VARCHAR(20),
+    postalCode VARCHAR(20) NOT NULL,
+    city VARCHAR(100) NOT NULL,
+    country VARCHAR(100) NOT NULL,
+
+    PRIMARY KEY (addressID)
 );
 
 
