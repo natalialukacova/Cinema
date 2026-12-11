@@ -60,7 +60,11 @@ class AdminCompanyController
             "description",
             "email",
             "phone",
-            "address"
+            "street",
+            "houseNumber",
+            "postalCode",
+            "city",
+            "country"
         ] as $field) {
             $value = $_POST[$field] ?? "";
 
@@ -110,13 +114,19 @@ class AdminCompanyController
         $message = $_SESSION["admin_company_message"] ?? null;
         unset($_SESSION["admin_company_message"]);
 
+        $address = $company->getAddressDetails();
+
         $this->form(
             [
                 "name" => $company->getName(),
                 "description" => $company->getDescription() ?? "",
                 "email" => $company->getEmail(),
                 "phone" => $company->getPhone() ?? "",
-                "address" => $company->getAddress() ?? ""
+                "street" => $address?->getStreet() ?? "",
+                "houseNumber" => $address?->getHouseNumber() ?? "",
+                "postalCode" => $address?->getPostalCode() ?? "",
+                "city" => $address?->getCity() ?? "",
+                "country" => $address?->getCountry() ?? ""
             ],
             null,
             $message

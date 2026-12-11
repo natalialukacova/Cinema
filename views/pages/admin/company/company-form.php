@@ -111,21 +111,33 @@ $basePath = rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/\\");
             >
         </div>
 
-        <div>
-            <label for="address">Address</label>
+        <!-- Company address -->
+        <?php foreach ([
+            "street" => ["Street", 150],
+            "houseNumber" => ["House Number", 20],
+            "postalCode" => ["Postal Code", 20],
+            "city" => ["City", 100],
+            "country" => ["Country", 100]
+        ] as $field => [$label, $maxLength]): ?>
+            <div>
+                <label for="<?= $field ?>">
+                    <?= $label ?>
+                </label>
 
-            <input
-                type="text"
-                id="address"
-                name="address"
-                maxlength="255"
-                value="<?= htmlspecialchars(
-                    $values["address"] ?? "",
-                    ENT_QUOTES,
-                    "UTF-8"
-                ) ?>"
-            >
-        </div>
+                <input
+                    type="text"
+                    id="<?= $field ?>"
+                    name="<?= $field ?>"
+                    maxlength="<?= $maxLength ?>"
+                    <?= $field !== "houseNumber" ? "required" : "" ?>
+                    value="<?= htmlspecialchars(
+                        $values[$field] ?? "",
+                        ENT_QUOTES,
+                        "UTF-8"
+                    ) ?>"
+                >
+            </div>
+        <?php endforeach; ?>
 
         <button type="submit">
             Save Changes

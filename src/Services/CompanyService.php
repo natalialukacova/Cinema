@@ -43,7 +43,11 @@ class CompanyService
             "description",
             "email",
             "phone",
-            "address"
+            "street",
+            "houseNumber",
+            "postalCode",
+            "city",
+            "country"
         ] as $field) {
             if (
                 !isset($data[$field]) ||
@@ -59,7 +63,11 @@ class CompanyService
         $description = trim($data["description"]);
         $email = trim($data["email"]);
         $phone = trim($data["phone"]);
-        $address = trim($data["address"]);
+        $street = trim($data["street"]);
+        $houseNumber = trim($data["houseNumber"]);
+        $postalCode = trim($data["postalCode"]);
+        $city = trim($data["city"]);
+        $country = trim($data["country"]);
 
         // Validate company name and description
         if ($name === "" || strlen($name) > 150) {
@@ -90,20 +98,38 @@ class CompanyService
             );
         }
 
-        if (strlen($address) > 255) {
+        // Validate address fields
+        if (
+            $street === "" || strlen($street) > 150 ||
+            strlen($houseNumber) > 20 ||
+            $postalCode === "" || strlen($postalCode) > 20 ||
+            $city === "" || strlen($city) > 100 ||
+            $country === "" || strlen($country) > 100
+        ) {
             throw new InvalidArgumentException(
-                "Address is too long."
+                "Enter valid address information."
             );
+        }
+
+        $formattedAddress = trim($street . " " . $houseNumber)
+            . ", " . $postalCode . " " . $city
+            . ", " . $country;
+
+        if (strlen($formattedAddress) > 255) {
+            throw new InvalidArgumentException("Address is too long.");
         }
 
         // Return validated data for the repository
         return [
             "name" => $name,
-            "description" => $description !== ""
-                ? $description : null,
+            "description" => $description !== "" ? $description : null,
             "email" => $email,
             "phone" => $phone !== "" ? $phone : null,
-            "address" => $address !== "" ? $address : null
+            "street" => $street,
+            "houseNumber" => $houseNumber !== "" ? $houseNumber : null,
+            "postalCode" => $postalCode,
+            "city" => $city,
+            "country" => $country
         ];
     }
 }

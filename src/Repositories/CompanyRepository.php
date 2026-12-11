@@ -48,25 +48,104 @@ class CompanyRepository implements CompanyRepositoryInterface
 
     public function update(int $companyID, array $data): void
     {
-        $statement = $this->connection->prepare(
-            "UPDATE Company
-            SET
-                name = :name,
-                description = :description,
-                email = :email,
-                phone = :phone,
-                address = :address
-            WHERE companyID = :companyID"
-        );
+        $this->connection->beginTransaction();
 
-        $statement->execute([
-            "companyID" => $companyID,
-            "name" => $data["name"],
-            "description" => $data["description"],
-            "email" => $data["email"],
-            "phone" => $data["phone"],
-            "address" => $data["address"]
-        ]);
+        try {
+            // Find the address linked to the company
+            $statement = $this->connection->prepare(
+                "SELECT addressID
+                FROM Company
+                WHERE companyID = :companyID
+                FOR UPDATE"
+            );
+
+            $statement->execute(["companyID" => $companyID]);
+            $company = $statement->fetch(PDO::FETCH_ASSOC);
+
+            if ($company === false) {
+                throw new \DomainException("Company not found.");
+            }
+
+            $addressData = [
+                "street" => $data["street"],
+                "houseNumber" => $data["houseNumber"],
+                "postalCode" => $data["postalCode"],
+                "city" => $data["city"],
+                "country" => $data["country"]
+            ];
+
+            if ($company["addressID"] === null) {
+                // Create an address if the company has none
+                $statement = $this->connection->prepare(
+                    "INSERT INTO Address (
+                        street, houseNumber, postalCode, city, country
+                    )
+                    VALUES (
+                        :street, :houseNumber, :postalCode, :city, :country
+                    )"
+                );
+
+                $statement->execute($addressData);
+                $addressID = (int) $this->connection->lastInsertId();
+            } else {
+                // Update the existing address
+                $addressID = (int) $company["addressID"];
+
+                $statement = $this->connection->prepare(
+                    "UPDATE Address
+                    SET
+                        street = :street,
+                        houseNumber = :houseNumber,
+                        postalCode = :postalCode,
+                        city = :city,
+                        country = :country
+                    WHERE addressID = :addressID"
+                );
+
+                $statement->execute([
+                    ...$addressData,
+                    "addressID" => $addressID
+                ]);
+            }
+
+            // Keep the old address field temporarily for existing pages
+            $formattedAddress = trim(
+                $data["street"] . " " . ($data["houseNumber"] ?? "")
+            ) . ", " . $data["postalCode"]
+            . " " . $data["city"]
+            . ", " . $data["country"];
+
+            $statement = $this->connection->prepare(
+                "UPDATE Company
+                SET
+                    name = :name,
+                    description = :description,
+                    email = :email,
+                    phone = :phone,
+                    address = :address,
+                    addressID = :addressID
+                WHERE companyID = :companyID"
+            );
+
+            $statement->execute([
+                "companyID" => $companyID,
+                "name" => $data["name"],
+                "description" => $data["description"],
+                "email" => $data["email"],
+                "phone" => $data["phone"],
+                "address" => $formattedAddress,
+                "addressID" => $addressID
+            ]);
+
+            $this->connection->commit();
+
+        } catch (\Throwable $error) {
+            if ($this->connection->inTransaction()) {
+                $this->connection->rollBack();
+            }
+
+            throw $error;
+        }
     }
 
     private function mapRowToCompany(array $row): Company
