@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\Interfaces\CompanyRepositoryInterface;
 use App\Models\Company;
 use PDO;
+use App\Models\Address;
 
 class CompanyRepository implements CompanyRepositoryInterface
 {
@@ -15,29 +16,34 @@ class CompanyRepository implements CompanyRepositoryInterface
 
     public function findFirst(): ?Company
     {
-        // Get the first company from the database
+        // Get the first company and its address from the database
         // Use query() because the SQL has no user input
         $statement = $this->connection->query(
             "SELECT
-                companyID,
-                name,
-                description,
-                email,
-                phone,
-                address
-             FROM Company
-             ORDER BY companyID
-             LIMIT 1"
+                c.companyID,
+                c.name,
+                c.description,
+                c.email,
+                c.phone,
+                c.address,
+
+                a.addressID AS linkedAddressID,
+                a.street,
+                a.houseNumber,
+                a.postalCode,
+                a.city,
+                a.country
+
+            FROM Company c
+            LEFT JOIN Address a
+                ON c.addressID = a.addressID
+            ORDER BY c.companyID
+            LIMIT 1"
         );
 
         $row = $statement->fetch(PDO::FETCH_ASSOC);
 
-        if (!$row) {
-            return null;
-        }
-
-        // Return Company object or null if no company exists
-        return $this->mapRowToCompany($row);
+        return $row ? $this->mapRowToCompany($row) : null;
     }
 
     public function update(int $companyID, array $data): void
@@ -65,6 +71,20 @@ class CompanyRepository implements CompanyRepositoryInterface
 
     private function mapRowToCompany(array $row): Company
     {
+        // Create an Address object if the company has an address
+        $addressDetails = null;
+
+        if ($row["linkedAddressID"] !== null) {
+            $addressDetails = new Address(
+                (int) $row["linkedAddressID"],
+                $row["street"],
+                $row["houseNumber"],
+                $row["postalCode"],
+                $row["city"],
+                $row["country"]
+            );
+        }
+
         // Convert database row into a Company object
         return new Company(
             (int) $row["companyID"],
@@ -72,7 +92,8 @@ class CompanyRepository implements CompanyRepositoryInterface
             $row["description"],
             $row["email"],
             $row["phone"],
-            $row["address"]
+            $row["address"],
+            $addressDetails
         );
     }
 }
