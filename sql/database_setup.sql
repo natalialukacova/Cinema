@@ -396,3 +396,12 @@ FROM (
     JOIN Movie m ON m.movieID = s.movieID
     JOIN Venue v ON v.venueID = s.venueID
 ) AS availability;
+
+
+-- Speed up searches for upcoming showings
+CREATE INDEX idx_showing_status_start
+ON Showing (status, startDateTime);
+
+-- Speed up searches for published news
+CREATE INDEX idx_news_published_date
+ON News (isPublished, publishedAt);
