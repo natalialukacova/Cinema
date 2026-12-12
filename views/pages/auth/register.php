@@ -68,6 +68,7 @@
                 id="password"
                 name="password"
                 minlength="6"
+                maxlength="72"
                 autocomplete="new-password"
                 required
             >

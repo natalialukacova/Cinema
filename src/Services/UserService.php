@@ -55,6 +55,12 @@ class UserService
             );
         }
 
+        if (strlen($password) > 72) {
+            throw new InvalidArgumentException(
+                "Password is too long. Please choose a shorter password."
+            );
+        }
+
         // Check if email already exists
         if ($this->userRepository->findByEmail($email) !== null) {
             throw new RuntimeException(
