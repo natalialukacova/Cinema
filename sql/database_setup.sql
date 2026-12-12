@@ -30,7 +30,6 @@ CREATE TABLE Company
     description TEXT,
     email VARCHAR(190) NOT NULL UNIQUE,
     phone VARCHAR(30),
-    address VARCHAR(255),
     addressID INT NULL,
 
     PRIMARY KEY (companyID),

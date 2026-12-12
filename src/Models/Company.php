@@ -10,7 +10,6 @@ class Company
         private ?string $description,
         private string $email,
         private ?string $phone,
-        private ?string $address,
         private ?Address $addressDetails = null
     ) {
     }
@@ -42,7 +41,7 @@ class Company
 
     public function getAddress(): ?string
     {
-        return $this->addressDetails?->getFormattedAddress() ?? $this->address;
+        return $this->addressDetails?->getFormattedAddress();
     }
 
     public function getAddressDetails(): ?Address

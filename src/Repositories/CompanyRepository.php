@@ -25,7 +25,6 @@ class CompanyRepository implements CompanyRepositoryInterface
                 c.description,
                 c.email,
                 c.phone,
-                c.address,
 
                 a.addressID AS linkedAddressID,
                 a.street,
@@ -108,13 +107,6 @@ class CompanyRepository implements CompanyRepositoryInterface
                 ]);
             }
 
-            // Keep the old address field temporarily for existing pages
-            $formattedAddress = trim(
-                $data["street"] . " " . ($data["houseNumber"] ?? "")
-            ) . ", " . $data["postalCode"]
-            . " " . $data["city"]
-            . ", " . $data["country"];
-
             $statement = $this->connection->prepare(
                 "UPDATE Company
                 SET
@@ -122,7 +114,6 @@ class CompanyRepository implements CompanyRepositoryInterface
                     description = :description,
                     email = :email,
                     phone = :phone,
-                    address = :address,
                     addressID = :addressID
                 WHERE companyID = :companyID"
             );
@@ -133,7 +124,6 @@ class CompanyRepository implements CompanyRepositoryInterface
                 "description" => $data["description"],
                 "email" => $data["email"],
                 "phone" => $data["phone"],
-                "address" => $formattedAddress,
                 "addressID" => $addressID
             ]);
 
@@ -171,7 +161,6 @@ class CompanyRepository implements CompanyRepositoryInterface
             $row["description"],
             $row["email"],
             $row["phone"],
-            $row["address"],
             $addressDetails
         );
     }
