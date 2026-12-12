@@ -34,7 +34,7 @@ class InvoiceRepository implements InvoiceRepositoryInterface
                 c.name AS companyName,
                 c.email AS companyEmail,
                 c.phone AS companyPhone,
-                
+
                 CASE
                     WHEN a.addressID IS NULL THEN NULL
                     ELSE CONCAT_WS(

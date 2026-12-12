@@ -1,16 +1,58 @@
 USE cinema_project;
 
 -- 1) Demo cinema/company
-INSERT INTO Company (name, description, email, phone, address)
+INSERT INTO Company (name, description, email, phone)
 SELECT
     'Cinema',
     'A modern cinema offering a selection of movies.',
     'info@cinema.example',
-    '+45 12345678',
-    'Demo Street 1, Esbjerg'
+    '+45 12345678'
 WHERE NOT EXISTS (
-    SELECT 1 FROM Company WHERE email = 'info@cinema.example'
+    SELECT 1
+    FROM Company
+    WHERE email = 'info@cinema.example'
 );
+
+-- Add the demo company address
+INSERT INTO Address (
+    street,
+    houseNumber,
+    postalCode,
+    city,
+    country
+)
+SELECT
+    'Demo Street',
+    '1',
+    '6700',
+    'Esbjerg',
+    'Denmark'
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Address
+    WHERE street = 'Demo Street'
+      AND houseNumber = '1'
+      AND postalCode = '6700'
+      AND city = 'Esbjerg'
+      AND country = 'Denmark'
+);
+
+-- Link the company to its address
+UPDATE Company c
+SET c.addressID = (
+    SELECT a.addressID
+    FROM Address a
+    WHERE a.street = 'Demo Street'
+      AND a.houseNumber = '1'
+      AND a.postalCode = '6700'
+      AND a.city = 'Esbjerg'
+      AND a.country = 'Denmark'
+    ORDER BY a.addressID
+    LIMIT 1
+)
+WHERE c.email = 'info@cinema.example'
+  AND c.addressID IS NULL;
+
 
 -- 2) One active screening room for the demo company
 INSERT INTO Venue (companyID, name, description, isActive)
