@@ -1,0 +1,704 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="-SLm33r97bwqcZW7dZqj">
+    <mxGraphModel dx="1807" dy="1153" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3000" pageHeight="1700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Movie" vertex="1">
+          <mxGeometry height="60" width="120" x="890" y="283" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;MovieID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="830" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-3" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-1" style="endArrow=none;html=1;rounded=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-4" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="790" y="240" as="sourcePoint" />
+            <mxPoint x="840" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Title" vertex="1">
+          <mxGeometry height="40" width="120" x="770" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-5" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-1" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="2Isf2A5lCTLR5gT2pH7I-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1130" y="450" as="sourcePoint" />
+            <mxPoint x="1180" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="ReleaseDate" vertex="1">
+          <mxGeometry height="40" width="120" x="943" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-7" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-1" style="endArrow=none;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-6" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1130" y="450" as="sourcePoint" />
+            <mxPoint x="1180" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="DurationMinutes" vertex="1">
+          <mxGeometry height="37" width="120" x="730" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-9" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-8" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="2Isf2A5lCTLR5gT2pH7I-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1130" y="450" as="sourcePoint" />
+            <mxPoint x="1180" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Description" vertex="1">
+          <mxGeometry height="40" width="120" x="720" y="293" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-11" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-10" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="2Isf2A5lCTLR5gT2pH7I-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1070" y="320" as="sourcePoint" />
+            <mxPoint x="1120" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="AgeRating" vertex="1">
+          <mxGeometry height="40" width="120" x="1020" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-13" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-1" style="endArrow=none;html=1;rounded=0;entryX=0.316;entryY=0.98;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-12" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1070" y="320" as="sourcePoint" />
+            <mxPoint x="1120" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-14" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="ImageURL" vertex="1">
+          <mxGeometry height="40" width="120" x="740" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-15" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-14" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.114;entryY=1.014;entryDx=0;entryDy=0;entryPerimeter=0;" target="2Isf2A5lCTLR5gT2pH7I-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1070" y="320" as="sourcePoint" />
+            <mxPoint x="1120" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Showing" vertex="1">
+          <mxGeometry height="60" width="120" x="1260" y="283" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-17" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;u&gt;ShowingID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="1190" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-18" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-16" style="endArrow=none;html=1;rounded=0;entryX=0.405;entryY=1.04;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-17" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1160" y="310" as="sourcePoint" />
+            <mxPoint x="1210" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-19" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="StartDateTime" vertex="1">
+          <mxGeometry height="40" width="120" x="1300" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-20" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-16" style="endArrow=none;html=1;rounded=0;entryX=0.615;entryY=1.02;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-19" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1320" y="280" as="sourcePoint" />
+            <mxPoint x="1210" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-21" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="BasePrice" vertex="1">
+          <mxGeometry height="37" width="120" x="1410" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-22" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-16" style="endArrow=none;html=1;rounded=0;entryX=0.259;entryY=0.959;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-21" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1160" y="310" as="sourcePoint" />
+            <mxPoint x="1210" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-23" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="IsPremiere" vertex="1">
+          <mxGeometry height="40" width="120" x="1450" y="253" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-24" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-16" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.675;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-23" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1120" y="330" as="sourcePoint" />
+            <mxPoint x="1170" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-25" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Status" vertex="1">
+          <mxGeometry height="37" width="120" x="1450" y="303" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-26" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-16" style="endArrow=none;html=1;rounded=0;entryX=0.068;entryY=0.658;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.992;exitY=0.62;exitDx=0;exitDy=0;exitPerimeter=0;" target="2Isf2A5lCTLR5gT2pH7I-25" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1120" y="330" as="sourcePoint" />
+            <mxPoint x="1170" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Venue" vertex="1">
+          <mxGeometry height="60" width="120" x="1260" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-28" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;VenueID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="1442" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-29" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-27" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-30" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1162" y="482" as="sourcePoint" />
+            <mxPoint x="1212" y="432" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-30" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Name" vertex="1">
+          <mxGeometry height="40" width="120" x="1502" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-31" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-27" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="2Isf2A5lCTLR5gT2pH7I-28" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1502" y="692" as="sourcePoint" />
+            <mxPoint x="1552" y="642" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-32" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-27" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-35" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1502" y="692" as="sourcePoint" />
+            <mxPoint x="1392" y="462" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-33" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Description" vertex="1">
+          <mxGeometry height="37" width="120" x="1512" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-34" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-33" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="2Isf2A5lCTLR5gT2pH7I-27" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1502" y="692" as="sourcePoint" />
+            <mxPoint x="1552" y="642" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-35" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="IsActive" vertex="1">
+          <mxGeometry height="40" width="120" x="1492" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-37" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="has_showing" vertex="1">
+          <mxGeometry height="60" width="100" x="1085" y="283" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-38" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-37" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-16" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1120" y="480" as="sourcePoint" />
+            <mxPoint x="1170" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-39" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-37" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1120" y="480" as="sourcePoint" />
+            <mxPoint x="1170" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-40" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="1020" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-41" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="1190" y="287" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-43" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="hosts" vertex="1">
+          <mxGeometry height="50" width="80" x="1280" y="409" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-44" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-43" style="endArrow=none;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="2Isf2A5lCTLR5gT2pH7I-16" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1170" y="480" as="sourcePoint" />
+            <mxPoint x="1220" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-45" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-27" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="2Isf2A5lCTLR5gT2pH7I-43" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1170" y="480" as="sourcePoint" />
+            <mxPoint x="1320" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-46" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="1300" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-47" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="1300" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="2Isf2A5lCTLR5gT2pH7I-48" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Seat" vertex="1">
+          <mxGeometry height="60" width="120" x="1270" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-49" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="contains" vertex="1">
+          <mxGeometry height="60" width="100" x="1280" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-50" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-27" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-seat-49" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-51" edge="1" parent="1" source="cinema-seat-49" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="2Isf2A5lCTLR5gT2pH7I-48" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-52" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="1304" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-53" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="1311" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-54" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;SeatID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="1100" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-55" edge="1" parent="1" source="cinema-seat-54" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="2Isf2A5lCTLR5gT2pH7I-48" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-56" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="RowLabel" vertex="1">
+          <mxGeometry height="40" width="120" x="1100" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-57" edge="1" parent="1" source="cinema-seat-56" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="2Isf2A5lCTLR5gT2pH7I-48" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-58" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="SeatNumber" vertex="1">
+          <mxGeometry height="40" width="120" x="1270" y="955" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-59" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-48" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-seat-58" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-60" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="SeatType" vertex="1">
+          <mxGeometry height="40" width="120" x="1440" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-61" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-48" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-seat-60" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-62" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="IsAccessible" vertex="1">
+          <mxGeometry height="40" width="120" x="1440" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-seat-63" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-48" style="endArrow=none;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-seat-62" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-64" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="UserAccount" vertex="1">
+          <mxGeometry height="60" width="120" x="1900" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-65" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;UserID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="1810" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-66" edge="1" parent="1" source="cinema-user-64" style="endArrow=none;html=1;rounded=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="cinema-user-65" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-67" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="FirstName" vertex="1">
+          <mxGeometry height="40" width="120" x="1940" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-68" edge="1" parent="1" source="cinema-user-64" style="endArrow=none;html=1;rounded=0;exitX=0.55;exitY=0;exitDx=0;exitDy=0;entryX=0.35;entryY=1;entryDx=0;entryDy=0;" target="cinema-user-67" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-69" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="LastName" vertex="1">
+          <mxGeometry height="40" width="120" x="2075" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-70" edge="1" parent="1" source="cinema-user-64" style="endArrow=none;html=1;rounded=0;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" target="cinema-user-69" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-71" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Email" vertex="1">
+          <mxGeometry height="40" width="120" x="2110" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-72" edge="1" parent="1" source="cinema-user-64" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-user-71" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-73" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="PasswordHash" vertex="1">
+          <mxGeometry height="40" width="120" x="2110" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-74" edge="1" parent="1" source="cinema-user-64" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-user-73" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-75" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="UserRank" vertex="1">
+          <mxGeometry height="40" width="120" x="2080" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-user-76" edge="1" parent="1" source="cinema-user-64" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-user-75" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-booking-77" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Booking" vertex="1">
+          <mxGeometry height="60" width="120" x="1900" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-booking-78" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;BookingID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="2010" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-booking-79" edge="1" parent="1" source="cinema-booking-78" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="cinema-booking-77" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-booking-80" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="BookedAt" vertex="1">
+          <mxGeometry height="40" width="120" x="1830" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-booking-81" edge="1" parent="1" source="cinema-booking-77" style="endArrow=none;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="cinema-booking-80" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-booking-82" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Status" vertex="1">
+          <mxGeometry height="40" width="120" x="2050" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-booking-83" edge="1" parent="1" source="cinema-booking-77" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-booking-82" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-booking-84" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="TotalPrice" vertex="1">
+          <mxGeometry height="40" width="120" x="2050" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-booking-85" edge="1" parent="1" source="cinema-booking-77" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-booking-84" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-makes-86" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="makes" vertex="1">
+          <mxGeometry height="60" width="100" x="1910" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-makes-87" edge="1" parent="1" source="cinema-user-64" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-makes-86" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-makes-88" edge="1" parent="1" source="cinema-makes-86" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-booking-77" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-makes-89" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="1920" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-makes-90" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="1918" y="584" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-show-booking-91" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="has_booking" vertex="1">
+          <mxGeometry height="60" width="110" x="1650" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-show-booking-92" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-16" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-show-booking-91" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1420" y="380" />
+              <mxPoint x="1610" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cinema-show-booking-93" edge="1" parent="1" source="cinema-show-booking-91" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="cinema-booking-77" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1810" y="460" />
+              <mxPoint x="1810" y="665" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cinema-show-booking-94" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="1469" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-show-booking-95" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="1800" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-reserves-96" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="reserves" vertex="1">
+          <mxGeometry height="60" width="100" x="1610" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-reserves-97" edge="1" parent="1" source="2Isf2A5lCTLR5gT2pH7I-48" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-reserves-96" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-reserves-98" edge="1" parent="1" source="cinema-reserves-96" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="cinema-booking-77" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1780" y="800" />
+              <mxPoint x="1830" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cinema-reserves-99" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="M" vertex="1">
+          <mxGeometry height="30" width="60" x="1530" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-reserves-100" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="1810" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-101" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Payment" vertex="1">
+          <mxGeometry height="60" width="120" x="1720" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-102" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;PaymentID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="1550" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-103" edge="1" parent="1" source="cinema-payment-102" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="cinema-payment-101" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-104" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Amount" vertex="1">
+          <mxGeometry height="40" width="120" x="1570" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-105" edge="1" parent="1" source="cinema-payment-104" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" target="cinema-payment-101" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-106" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="PaidAt" vertex="1">
+          <mxGeometry height="40" width="120" x="1720" y="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-107" edge="1" parent="1" source="cinema-payment-101" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-payment-106" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-108" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Method" vertex="1">
+          <mxGeometry height="40" width="120" x="1870" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-109" edge="1" parent="1" source="cinema-payment-101" style="endArrow=none;html=1;rounded=0;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-payment-108" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-110" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Status" vertex="1">
+          <mxGeometry height="40" width="120" x="1870" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-111" edge="1" parent="1" source="cinema-payment-101" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-payment-110" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-112" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="has_payment" vertex="1">
+          <mxGeometry height="60" width="110" x="1725" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-113" edge="1" parent="1" source="cinema-booking-77" style="endArrow=none;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-payment-112" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1990" y="850" />
+              <mxPoint x="1780" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cinema-payment-114" edge="1" parent="1" source="cinema-payment-112" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-payment-101" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-115" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="1950" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-payment-116" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..1" vertex="1">
+          <mxGeometry height="30" width="60" x="1760" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-117" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Invoice" vertex="1">
+          <mxGeometry height="60" width="120" x="2250" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-118" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;InvoiceNumber&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="2080" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-119" edge="1" parent="1" source="cinema-invoice-118" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" target="cinema-invoice-117" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-122" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="IssuedAt" vertex="1">
+          <mxGeometry height="40" width="120" x="2250" y="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-123" edge="1" parent="1" source="cinema-invoice-117" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-invoice-122" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-124" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="TotalAmount" vertex="1">
+          <mxGeometry height="40" width="120" x="2410" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-125" edge="1" parent="1" source="cinema-invoice-117" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-invoice-124" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-126" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Status" vertex="1">
+          <mxGeometry height="40" width="120" x="2410" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-127" edge="1" parent="1" source="cinema-invoice-117" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-invoice-126" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-128" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="generates" vertex="1">
+          <mxGeometry height="60" width="110" x="2160" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-129" edge="1" parent="1" source="cinema-booking-77" style="endArrow=none;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-invoice-128" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="2070" y="850" />
+              <mxPoint x="2215" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cinema-invoice-130" edge="1" parent="1" source="cinema-invoice-128" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-invoice-117" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="2215" y="1010" />
+              <mxPoint x="2310" y="1010" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cinema-invoice-131" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="2050" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-invoice-132" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..1" vertex="1">
+          <mxGeometry height="30" width="60" x="2301" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-133" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Company" vertex="1">
+          <mxGeometry height="60" width="120" x="890" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-134" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;CompanyID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="830" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-135" edge="1" parent="1" source="cinema-company-134" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="cinema-company-133" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-136" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Name" vertex="1">
+          <mxGeometry height="40" width="120" x="710" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-137" edge="1" parent="1" source="cinema-company-136" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;" target="cinema-company-133" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-138" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Description" vertex="1">
+          <mxGeometry height="40" width="120" x="690" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-139" edge="1" parent="1" source="cinema-company-138" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" target="cinema-company-133" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-140" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Email" vertex="1">
+          <mxGeometry height="40" width="120" x="690" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-141" edge="1" parent="1" source="cinema-company-140" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="cinema-company-133" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-142" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Phone" vertex="1">
+          <mxGeometry height="40" width="120" x="730" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-143" edge="1" parent="1" source="cinema-company-142" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="cinema-company-133" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-146" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="operates" vertex="1">
+          <mxGeometry height="60" width="100" x="1085" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-147" edge="1" parent="1" source="cinema-company-133" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-company-146" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-148" edge="1" parent="1" source="cinema-company-146" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="2Isf2A5lCTLR5gT2pH7I-27" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-149" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="1015" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-company-150" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="1190" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-151" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="News" vertex="1">
+          <mxGeometry height="60" width="120" x="900" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-152" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;NewsID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="720" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-153" edge="1" parent="1" source="cinema-news-152" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;" target="cinema-news-151" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-154" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Title" vertex="1">
+          <mxGeometry height="40" width="120" x="710" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-155" edge="1" parent="1" source="cinema-news-154" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-news-151" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-156" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Content" vertex="1">
+          <mxGeometry height="40" width="120" x="720" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-157" edge="1" parent="1" source="cinema-news-156" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" target="cinema-news-151" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-158" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="PublishedAt" vertex="1">
+          <mxGeometry height="40" width="120" x="900" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-159" edge="1" parent="1" source="cinema-news-151" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-news-158" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-160" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="ImageURL" vertex="1">
+          <mxGeometry height="40" width="120" x="1050" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-161" edge="1" parent="1" source="cinema-news-151" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-news-160" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-162" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="IsPublished" vertex="1">
+          <mxGeometry height="40" width="120" x="1050" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-163" edge="1" parent="1" source="cinema-news-151" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-news-162" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-164" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="publishes" vertex="1">
+          <mxGeometry height="60" width="100" x="910" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-165" edge="1" parent="1" source="cinema-company-133" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-news-164" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-166" edge="1" parent="1" source="cinema-news-164" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-news-151" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-167" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="960" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-news-168" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="960" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-169" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="OpeningHour" vertex="1">
+          <mxGeometry height="60" width="120" x="250" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-170" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;OpeningHourID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="140" x="265" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-171" edge="1" parent="1" source="cinema-hours-170" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-hours-169" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-172" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="DayOfWeek" vertex="1">
+          <mxGeometry height="40" width="120" x="65" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-173" edge="1" parent="1" source="cinema-hours-172" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;" target="cinema-hours-169" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-174" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="OpensAt" vertex="1">
+          <mxGeometry height="40" width="120" x="70" y="1165" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-175" edge="1" parent="1" source="cinema-hours-169" style="endArrow=none;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="cinema-hours-174" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-176" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="ClosesAt" vertex="1">
+          <mxGeometry height="40" width="120" x="270" y="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-177" edge="1" parent="1" source="cinema-hours-169" style="endArrow=none;html=1;rounded=0;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-hours-176" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-178" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="IsClosed" vertex="1">
+          <mxGeometry height="40" width="120" x="475" y="1165" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-179" edge="1" parent="1" source="cinema-hours-169" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-hours-178" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-180" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="has_hours" vertex="1">
+          <mxGeometry height="60" width="100" x="565" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-181" edge="1" parent="1" source="cinema-company-133" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cinema-hours-180" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="700" />
+              <mxPoint x="710" y="775" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cinema-hours-182" edge="1" parent="1" source="cinema-hours-180" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.15;entryDx=0;entryDy=0;" target="cinema-hours-169" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="530" y="970" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cinema-hours-183" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="820" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-hours-184" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="450" y="965" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-entity" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Address" vertex="1">
+          <mxGeometry height="60" width="120" x="250" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-addressID" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="&lt;u&gt;AddressID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="290" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-attr-edge-0" edge="1" parent="1" source="cinema-address-entity" style="endArrow=none;html=1;rounded=0;" target="cinema-address-addressID" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-street" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Street" vertex="1">
+          <mxGeometry height="40" width="120" x="100" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-attr-edge-1" edge="1" parent="1" source="cinema-address-entity" style="endArrow=none;html=1;rounded=0;" target="cinema-address-street" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-houseNumber" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="HouseNumber" vertex="1">
+          <mxGeometry height="40" width="130" x="15" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-attr-edge-2" edge="1" parent="1" source="cinema-address-entity" style="endArrow=none;html=1;rounded=0;" target="cinema-address-houseNumber" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-postalCode" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="PostalCode" vertex="1">
+          <mxGeometry height="40" width="125" x="445" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-attr-edge-3" edge="1" parent="1" source="cinema-address-entity" style="endArrow=none;html=1;rounded=0;" target="cinema-address-postalCode" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-city" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="City" vertex="1">
+          <mxGeometry height="40" width="120" x="65" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-attr-edge-4" edge="1" parent="1" source="cinema-address-entity" style="endArrow=none;html=1;rounded=0;" target="cinema-address-city" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-country" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Country" vertex="1">
+          <mxGeometry height="40" width="120" x="260" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-attr-edge-5" edge="1" parent="1" source="cinema-address-entity" style="endArrow=none;html=1;rounded=0;" target="cinema-address-country" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-link" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="located_at" vertex="1">
+          <mxGeometry height="60" width="100" x="555" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-link-from-company" edge="1" parent="1" source="cinema-company-133" style="endArrow=none;html=1;rounded=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-address-link" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="875" y="505" />
+              <mxPoint x="675" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cinema-address-link-to-address" edge="1" parent="1" source="cinema-address-link" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cinema-address-entity" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cinema-address-n" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..N" vertex="1">
+          <mxGeometry height="30" width="60" x="650" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="cinema-address-one" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..1" vertex="1">
+          <mxGeometry height="30" width="45" x="405" y="520" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
