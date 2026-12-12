@@ -42,9 +42,9 @@ class Company
 
     public function getAddress(): ?string
     {
-        return $this->address;
+        return $this->addressDetails?->getFormattedAddress() ?? $this->address;
     }
-    
+
     public function getAddressDetails(): ?Address
     {
         return $this->addressDetails;

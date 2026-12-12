@@ -34,7 +34,16 @@ class InvoiceRepository implements InvoiceRepositoryInterface
                 c.name AS companyName,
                 c.email AS companyEmail,
                 c.phone AS companyPhone,
-                c.address AS companyAddress,
+                
+                CASE
+                    WHEN a.addressID IS NULL THEN NULL
+                    ELSE CONCAT_WS(
+                        ', ',
+                        CONCAT_WS(' ', a.street, a.houseNumber),
+                        CONCAT_WS(' ', a.postalCode, a.city),
+                        a.country
+                    )
+                END AS companyAddress,
 
                 (
                     SELECT COUNT(*)
@@ -48,6 +57,7 @@ class InvoiceRepository implements InvoiceRepositoryInterface
              JOIN Movie m ON s.movieID = m.movieID
              JOIN Venue v ON s.venueID = v.venueID
              JOIN Company c ON v.companyID = c.companyID
+             LEFT JOIN Address a ON c.addressID = a.addressID
 
              WHERE b.bookingID = :bookingID"
         );

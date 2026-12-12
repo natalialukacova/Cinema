@@ -34,6 +34,18 @@
                     "UTF-8"
                 )) ?>
             </p>
+
+            <?php if ($company->getAddressDetails() !== null): ?>
+                <p>
+                    <strong>Address:</strong>
+                    <?= htmlspecialchars(
+                        $company->getAddress(),
+                        ENT_QUOTES,
+                        "UTF-8"
+                    ) ?>
+                </p>
+            <?php endif; ?>
+
         <?php else: ?>
             <p>Cinema information is not available yet.</p>
         <?php endif; ?>
