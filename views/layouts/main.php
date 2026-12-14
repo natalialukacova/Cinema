@@ -77,7 +77,7 @@ $siteBrand = trim((string) ($siteConfig['brand'] ?? 'CINEMA'));
         <aside class="admin-sidebar" aria-label="Administration">
 
             <div class="admin-brand">
-                <span class="admin-brand-mark">F</span>
+                <span class="admin-brand-mark">NF</span>
                 <strong><?= $h($siteBrand) ?></strong>
                 <small>ADMIN</small>
             </div>
@@ -142,7 +142,7 @@ $siteBrand = trim((string) ($siteConfig['brand'] ?? 'CINEMA'));
                 href="<?= $url('/') ?>"
                 aria-label="<?= $h($siteBrand) ?> home"
             >
-                <span class="brand-symbol">F</span>
+                <span class="brand-symbol">NF</span>
                 <span class="brand-word"><?= $h($siteBrand) ?></span>
             </a>
 

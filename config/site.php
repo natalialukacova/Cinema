@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'brand' => 'FRAME Cinema',
+    'brand' => 'NordFrame Cinema',
 ];
