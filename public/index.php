@@ -3,6 +3,7 @@
 use App\Core\Autoloader;
 use App\Core\Database;
 use App\Core\Router;
+use App\Core\View;
 use App\Controllers\Website\HomeController;
 use App\Repositories\MovieRepository;
 use App\Services\MovieService;
@@ -170,7 +171,7 @@ $adminCompanyController = new AdminCompanyController(
     $adminGuard
 );
 
-$contactController = new ContactController($contactService);
+$contactController = new ContactController($contactService, $companyService);
 
 $adminOpeningHourController = new AdminOpeningHourController(
     $openingHourService,
@@ -186,6 +187,12 @@ $customerInvoiceController = new CustomerInvoiceController(
     $invoiceService,
     $bookingService
 );
+
+// Load shared company details once for the footer on all public pages.
+View::share([
+    "footerCompany" => $companyService->getCompany(),
+    "footerOpeningHours" => $openingHourService->getHours()
+]);
 
 $basePath = rtrim(
     dirname($_SERVER["SCRIPT_NAME"]),

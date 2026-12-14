@@ -1,89 +1,53 @@
-<main>
-    <h1>Admin Dashboard</h1>
+<?php
+// Get the base URL path of the application
+$basePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
-    <p>Welcome to the Cinema administration.</p>
+// Define the management links displayed on the admin dashboard
+$adminShortcuts = [
+    ['Bookings', '/admin/bookings', 'Review customer bookings and invoices'],
+    ['Movies', '/admin/movies', 'Manage the movie catalogue'],
+    ['Showings', '/admin/showings', 'Schedule movie screenings'],
+    ['News', '/admin/news', 'Publish cinema news'],
+    ['Company information', '/admin/company', 'Update cinema contact details'],
+    ['Opening hours', '/admin/opening-hours', 'Edit the hours shown in the public footer'],
+];
+?>
 
-    <h2>Booking Statistics</h2>
+<section class="admin-dashboard" aria-label="Administration dashboard">
 
-    <p>
-        Total bookings:
-        <?= (int) $stats["totalBookings"] ?>
-    </p>
+    <!-- Display booking statistics -->
+    <div class="admin-stat-grid">
+        <?php foreach ([
+            'Total bookings' => 'totalBookings',
+            'Confirmed' => 'confirmedBookings',
+            'Pending' => 'pendingBookings',
+            'Cancelled' => 'cancelledBookings'
+        ] as $name => $key): ?>
 
-    <p>
-        Confirmed bookings:
-        <?= (int) $stats["confirmedBookings"] ?>
-    </p>
+            <div class="admin-stat">
+                <p><?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?></p>
+                <strong><?= (int) ($stats[$key] ?? 0) ?></strong>
+            </div>
 
-    <p>
-        Pending bookings:
-        <?= (int) $stats["pendingBookings"] ?>
-    </p>
+        <?php endforeach; ?>
+    </div>
 
-    <p>
-        Cancelled bookings:
-        <?= (int) $stats["cancelledBookings"] ?>
-    </p>
-
+    <!-- Display management shortcuts -->
     <h2>Management</h2>
 
-    <a href="<?= htmlspecialchars(
-        rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/\\")
-        . "/admin/bookings",
-        ENT_QUOTES,
-        "UTF-8"
-    ) ?>">
-        View All Bookings
-    </a>
+    <div class="admin-link-grid">
+        <?php foreach ($adminShortcuts as [$label, $href, $description]): ?>
 
-    <p>
-        <a href="<?= htmlspecialchars(
-            rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/\\")
-            . "/admin/movies",
-            ENT_QUOTES,
-            "UTF-8"
-        ) ?>">
-            Manage Movies
-        </a>
-    </p>
-    <p>
-        <a href="<?= htmlspecialchars(
-            rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/\\")
-            . "/admin/showings",
-            ENT_QUOTES,
-            "UTF-8"
-        ) ?>">
-            Manage Showings
-        </a>
-    </p>
-    <p>
-        <a href="<?= htmlspecialchars(
-            rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/\\")
-            . "/admin/news",
-            ENT_QUOTES,
-            "UTF-8"
-        ) ?>">
-            Manage News
-        </a>
-    </p>
-    <p>
-        <a href="<?= htmlspecialchars(
-            rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/\\")
-            . "/admin/company",
-            ENT_QUOTES,
-            "UTF-8"
-        ) ?>">
-            Manage Company
-        </a>
-    </p>
-    <p>
-        <a href="<?= htmlspecialchars(
-            rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/\\")
-            . "/admin/opening-hours",
-            ENT_QUOTES,
-            "UTF-8"
-        ) ?>">
-            Manage Opening Hours
-        </a>
-    </p>
-</main>
+            <a class="admin-link-card"
+               href="<?= htmlspecialchars($basePath . $href, ENT_QUOTES, 'UTF-8') ?>">
+
+                <h3><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></h3>
+                <p><?= htmlspecialchars($description, ENT_QUOTES, 'UTF-8') ?></p>
+                <span>Open →</span>
+
+            </a>
+
+        <?php endforeach; ?>
+    </div>
+
+</section>

@@ -199,7 +199,9 @@ class AuthController
             "/\\"
         );
 
-        header("Location: " . $basePath . "/", true, 303);
+        // Administrators work in their own management area after login.
+        $destination = $user->getUserRank() === 2 ? "/admin" : "/";
+        header("Location: " . $basePath . $destination, true, 303);
         exit;
     }
 

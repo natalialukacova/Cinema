@@ -1,6 +1,11 @@
 <?php
 
 $router->get("/", function () use ($homeController) {
+    if (isset($_SESSION["user_id"]) && (int) ($_SESSION["user_rank"] ?? 0) === 2) {
+        $basePath = rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/\\");
+        header("Location: " . $basePath . "/admin", true, 303);
+        exit;
+    }
     $homeController->index();
 });
 
@@ -26,6 +31,10 @@ $router->post("/logout", function () use ($authController) {
 
 $router->get("/profile", function () use ($profileController) {
     $profileController->index();
+});
+
+$router->get("/movies", function () use ($movieController) {
+    $movieController->index();
 });
 
 $router->get("/movie", function () use ($movieController) {

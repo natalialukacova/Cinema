@@ -12,6 +12,17 @@ class MovieController
     ) {
     }
 
+    public function index(): void
+    {
+        View::render(
+            "pages/website/movies/movie-list",
+            [
+                "title" => "Movies",
+                "movies" => $this->movieService->getAllMovies()
+            ]
+        );
+    }
+
     public function show(): void
     {
         $movieID = filter_input(

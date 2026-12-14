@@ -1,52 +1,54 @@
-<main>
-    <h1>Cinema News</h1>
+<?php
+// Helper function for safe HTML output
+$h = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+?>
 
-    <?php if (empty($news)): ?>
-        <p>No news available.</p>
-    <?php else: ?>
+<main class="subpage">
+    <div class="container">
 
-        <?php foreach ($news as $article): ?>
-            <article>
-                <h2>
-                    <?= htmlspecialchars(
-                        $article->getTitle(),
-                        ENT_QUOTES,
-                        "UTF-8"
-                    ) ?>
-                </h2>
+        <!-- Page heading -->
+        <p class="eyebrow">Journal</p>
+        <h1>News</h1>
 
-                <p>
-                    Published:
-                    <?= htmlspecialchars(
-                        $article->getPublishedAt() ?? "",
-                        ENT_QUOTES,
-                        "UTF-8"
-                    ) ?>
-                </p>
+        <!-- Display a message if no news articles are available -->
+        <?php if (!$news): ?>
 
-                <?php if ($article->getImageURL()): ?>
-                    <img
-                        src="<?= htmlspecialchars(
-                            $article->getImageURL(),
-                            ENT_QUOTES,
-                            "UTF-8"
-                        ) ?>"
-                        alt=""
-                        width="300"
-                    >
-                <?php endif; ?>
+            <div class="empty-state">
+                No published news available yet.
+            </div>
 
-                <p>
-                    <?= nl2br(htmlspecialchars(
-                        $article->getContent(),
-                        ENT_QUOTES,
-                        "UTF-8"
-                    )) ?>
-                </p>
-            </article>
+        <?php else: ?>
 
-            <hr>
-        <?php endforeach; ?>
+            <!-- Display all published news articles -->
+            <?php foreach ($news as $index => $article): ?>
+                <article class="news-list-article">
 
-    <?php endif; ?>
+                    <!-- Article number -->
+                    <span class="news-index">
+                        <?= sprintf('%02d', $index + 1) ?>
+                    </span>
+
+                    <div>
+                        <!-- Publication date -->
+                        <p class="eyebrow">
+                            <?= $article->getPublishedAt()
+                                ? $h(date('d.m.Y', strtotime($article->getPublishedAt())))
+                                : 'News' ?>
+                        </p>
+
+                        <!-- Article title -->
+                        <h2><?= $h($article->getTitle()) ?></h2>
+
+                        <!-- Article content with line breaks -->
+                        <p>
+                            <?= nl2br($h($article->getContent())) ?>
+                        </p>
+                    </div>
+
+                </article>
+            <?php endforeach; ?>
+
+        <?php endif; ?>
+
+    </div>
 </main>

@@ -45,6 +45,7 @@ class HomeController
                 "movies" => $movies,
                 "news" => $news,
                 "todayShowings" => $todayShowings,
+                "upcomingShowings" => $this->programService->getUpcomingShowings(),
                 "company" => $company,
                 "openingHours" => $openingHours
             ]
