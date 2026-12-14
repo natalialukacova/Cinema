@@ -1,90 +1,81 @@
-<main>
-    <h1>
-        <?= htmlspecialchars(
-            $movie->getTitle(),
-            ENT_QUOTES,
-            'UTF-8'
-        ) ?>
-    </h1>
+<?php
+// Get the base URL path of the application
+$basePath = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/\\');
 
-    <?php if ($movie->getImageURL()): ?>
-        <img
-            src="<?= htmlspecialchars(
-                $movie->getImageURL(),
-                ENT_QUOTES,
-                'UTF-8'
-            ) ?>"
-            alt="Movie poster"
-        >
-    <?php endif; ?>
+// Helper function for safe HTML output
+$h = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+?>
 
-    <p>
-        Duration:
-        <?= $movie->getDurationMinutes() ?> minutes
-    </p>
+<main class="subpage">
+    <div class="container movie-detail-grid movie-detail-text-only">
+        <div>
 
-    <p>
-        Age rating:
-        <?= htmlspecialchars(
-            $movie->getAgeRating(),
-            ENT_QUOTES,
-            'UTF-8'
-        ) ?>
-    </p>
+            <!-- Display movie information -->
+            <p class="eyebrow">Now showing</p>
+            <h1><?= $h($movie->getTitle()) ?></h1>
 
-    <p>
-        Release date:
-        <?= htmlspecialchars(
-            $movie->getReleaseDate(),
-            ENT_QUOTES,
-            'UTF-8'
-        ) ?>
-    </p>
+            <!-- Age rating, duration and release date -->
+            <p class="meta">
+                <?= $h($movie->getAgeRating()) ?> ·
+                <?= (int) $movie->getDurationMinutes() ?> min ·
+                Released <?= $h($movie->getReleaseDate()) ?>
+            </p>
 
-    <?php if ($movie->getDescription()): ?>
-        <p>
-            <?= htmlspecialchars(
-                $movie->getDescription(),
-                ENT_QUOTES,
-                'UTF-8'
-            ) ?>
-        </p>
-    <?php endif; ?>
+            <!-- Display the movie description if available -->
+            <?php if ($movie->getDescription()): ?>
+                <p class="lead">
+                    <?= nl2br($h($movie->getDescription())) ?>
+                </p>
+            <?php endif; ?>
 
-    <section>
-        <h2>Upcoming Showings</h2>
+            <!-- Upcoming movie showings -->
+            <h2 style="font-size:30px;margin-top:55px">
+                Upcoming showings
+            </h2>
 
-        <?php if (empty($showings)): ?>
-            <p>No upcoming showings available.</p>
-        <?php else: ?>
+            <?php if (!$showings): ?>
 
-            <?php foreach ($showings as $showing): ?>
-                <article>
-                    <h3>
-                        <?= htmlspecialchars(
-                            $showing->getVenueName(),
-                            ENT_QUOTES,
-                            'UTF-8'
-                        ) ?>
-                    </h3>
+                <!-- Message when no showings are available -->
+                <p class="muted">
+                    No upcoming showings for this film.
+                </p>
 
-                    <p>
-                        <?= date(
-                            "d.m.Y H:i",
-                            strtotime($showing->getStartDateTime())
-                        ) ?>
-                    </p>
+            <?php else: ?>
 
-                    <p>
-                        Price:
-                        <?= number_format(
-                            (float) $showing->getBasePrice(),
-                            2
-                        ) ?> DKK
-                    </p>
-                </article>
-            <?php endforeach; ?>
+                <!-- Display all available showings -->
+                <div class="showing-list">
+                    <?php foreach ($showings as $showing): ?>
 
-        <?php endif; ?>
-    </section>
+                        <article
+                            class="showing-row"
+                            style="grid-template-columns:1fr 1fr auto"
+                        >
+
+                            <!-- Showing date and time -->
+                            <div>
+                                <strong>
+                                    <?= $h(date('D, j M Y · H:i', strtotime($showing->getStartDateTime()))) ?>
+                                </strong>
+                            </div>
+
+                            <!-- Cinema venue -->
+                            <p><?= $h($showing->getVenueName()) ?></p>
+
+                            <!-- Link to the ticket booking page -->
+                            <a
+                                class="button button-primary"
+                                href="<?= $h($basePath . '/booking?showingID=' . (int) $showing->getShowingID()) ?>"
+                            >
+                                Book tickets
+                            </a>
+
+                        </article>
+
+                    <?php endforeach; ?>
+                </div>
+
+            <?php endif; ?>
+
+        </div>
+    </div>
 </main>

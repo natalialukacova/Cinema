@@ -72,23 +72,6 @@ $action = $isEdit
             ) ?></textarea>
         </div>
 
-        <div>
-            <label for="imageURL">
-                Image URL (optional)
-            </label>
-
-            <input
-                type="url"
-                id="imageURL"
-                name="imageURL"
-                maxlength="500"
-                value="<?= htmlspecialchars(
-                    $values["imageURL"] ?? "",
-                    ENT_QUOTES,
-                    "UTF-8"
-                ) ?>"
-            >
-        </div>
 
         <div>
             <label for="isPublished">

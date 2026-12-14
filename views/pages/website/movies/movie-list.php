@@ -1,0 +1,51 @@
+<?php
+// Get the base URL path of the application
+$basePath = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/\\');
+
+// Helper function for safe HTML output
+$h = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+?>
+
+<main class="subpage">
+    <div class="container movie-detail-grid movie-detail-text-only">
+        <div>
+            <!-- Movie information -->
+            <p class="eyebrow">Now showing</p>
+            <h1><?= $h($movie->getTitle()) ?></h1>
+
+            <p class="meta">
+                <?= $h($movie->getAgeRating()) ?> ·
+                <?= (int) $movie->getDurationMinutes() ?> min ·
+                Released <?= $h($movie->getReleaseDate()) ?>
+            </p>
+
+            <?php if ($movie->getDescription()): ?>
+                <p class="lead"><?= nl2br($h($movie->getDescription())) ?></p>
+            <?php endif; ?>
+
+            <!-- Upcoming showings -->
+            <h2 class="movie-showings-title">Upcoming showings</h2>
+
+            <?php if (!$showings): ?>
+                <p class="muted">No upcoming showings for this film.</p>
+            <?php else: ?>
+                <div class="showing-list">
+                    <?php foreach ($showings as $showing): ?>
+                        <article class="showing-row">
+                            <div>
+                                <strong>
+                                    <?= $h(date('D, j M Y · H:i', strtotime($showing->getStartDateTime()))) ?>
+                                </strong>
+                            </div>
+                            <p><?= $h($showing->getVenueName()) ?></p>
+                            <a
+                                class="button button-primary"
+                                href="<?= $h($basePath . '/booking?showingID=' . (int) $showing->getShowingID()) ?>"
+                            >Book tickets</a>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</main>

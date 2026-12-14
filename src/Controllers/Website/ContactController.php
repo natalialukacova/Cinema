@@ -4,13 +4,15 @@ namespace App\Controllers\Website;
 
 use App\Core\View;
 use App\Services\ContactService;
+use App\Services\CompanyService;
 use InvalidArgumentException;
 use Throwable;
 
 class ContactController
 {
     public function __construct(
-        private ContactService $contactService
+        private ContactService $contactService,
+        private CompanyService $companyService
     ) {
     }
 
@@ -60,7 +62,8 @@ class ContactController
                 "values" => $values,
                 "error" => $error,
                 "success" => $success,
-                "csrfToken" => $this->csrfToken()
+                "csrfToken" => $this->csrfToken(),
+                "company" => $this->companyService->getCompany()
             ]
         );
     }

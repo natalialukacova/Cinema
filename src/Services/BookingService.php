@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Repositories\BookingRepository;
 use InvalidArgumentException;
 use App\Interfaces\BookingRepositoryInterface;
 use App\Models\Booking;
@@ -48,7 +47,7 @@ class BookingService
     }
 
     public function getUserBookings(int $userID): array
-{
-    return $this->bookingRepository->findByUserID($userID);
-}
+    {
+        return $this->bookingRepository->findByUserID($userID);
+    }
 }
