@@ -7,45 +7,61 @@ $h = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'
 ?>
 
 <main class="subpage">
-    <div class="container movie-detail-grid movie-detail-text-only">
-        <div>
-            <!-- Movie information -->
-            <p class="eyebrow">Now showing</p>
-            <h1><?= $h($movie->getTitle()) ?></h1>
+    <div class="container">
 
-            <p class="meta">
-                <?= $h($movie->getAgeRating()) ?> ·
-                <?= (int) $movie->getDurationMinutes() ?> min ·
-                Released <?= $h($movie->getReleaseDate()) ?>
-            </p>
+        <!-- Page heading -->
+        <p class="eyebrow">On screen</p>
+        <h1>Movies</h1>
 
-            <?php if ($movie->getDescription()): ?>
-                <p class="lead"><?= nl2br($h($movie->getDescription())) ?></p>
-            <?php endif; ?>
+        <!-- Display a message if no movies are available -->
+        <?php if (!$movies): ?>
 
-            <!-- Upcoming showings -->
-            <h2 class="movie-showings-title">Upcoming showings</h2>
+            <div class="empty-state">
+                There are no movies available yet.
+            </div>
 
-            <?php if (!$showings): ?>
-                <p class="muted">No upcoming showings for this film.</p>
-            <?php else: ?>
-                <div class="showing-list">
-                    <?php foreach ($showings as $showing): ?>
-                        <article class="showing-row">
-                            <div>
-                                <strong>
-                                    <?= $h(date('D, j M Y · H:i', strtotime($showing->getStartDateTime()))) ?>
-                                </strong>
-                            </div>
-                            <p><?= $h($showing->getVenueName()) ?></p>
+        <?php else: ?>
+
+            <!-- Display all movies -->
+            <div class="movie-grid">
+                <?php foreach ($movies as $movie): ?>
+
+                    <article class="movie-tile">
+                        <div class="movie-tile-body">
+
+                            <span class="movie-tile-tag">
+                                FEATURE FILM
+                            </span>
+
+                            <p class="meta">
+                                <?= $h($movie->getAgeRating()) ?> ·
+                                <?= (int) $movie->getDurationMinutes() ?> min
+                            </p>
+
+                            <!-- Movie title -->
+                            <h3><?= $h($movie->getTitle()) ?></h3>
+
+                            <!-- Movie description -->
+                            <p>
+                                <?= $h($movie->getDescription()
+                                    ?: 'Discover this film and explore available showtimes.') ?>
+                            </p>
+
+                            <!-- Link to movie details -->
                             <a
                                 class="button button-primary"
-                                href="<?= $h($basePath . '/booking?showingID=' . (int) $showing->getShowingID()) ?>"
-                            >Book tickets</a>
-                        </article>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
-        </div>
+                                href="<?= $h($basePath . '/movie?id=' . (int) $movie->getMovieID()) ?>"
+                            >
+                                View showings
+                            </a>
+
+                        </div>
+                    </article>
+
+                <?php endforeach; ?>
+            </div>
+
+        <?php endif; ?>
+
     </div>
 </main>

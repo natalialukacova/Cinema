@@ -29,7 +29,7 @@ $h = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'
             <?php endif; ?>
 
             <!-- Upcoming movie showings -->
-            <h2 style="font-size:30px;margin-top:55px">
+            <h2 class="movie-showings-title">
                 Upcoming showings
             </h2>
 
@@ -46,10 +46,7 @@ $h = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'
                 <div class="showing-list">
                     <?php foreach ($showings as $showing): ?>
 
-                        <article
-                            class="showing-row"
-                            style="grid-template-columns:1fr 1fr auto"
-                        >
+                        <article class="showing-row">
 
                             <!-- Showing date and time -->
                             <div>
