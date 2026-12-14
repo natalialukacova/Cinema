@@ -3,14 +3,16 @@ USE cinema_project;
 -- 1) Demo cinema/company
 INSERT INTO Company (name, description, email, phone)
 SELECT
-    'Cinema',
-    'A modern cinema offering a selection of movies.',
-    'info@cinema.example',
+    'NordFrame Cinema',
+    'Welcome to NordFrame Cinema, where great stories come to life on the big screen. Located in Esbjerg, Denmark, our cinema offers a wide selection of films, from thrilling adventures and captivating dramas to exciting science fiction and family-friendly entertainment.
+
+With a comfortable screening hall, a diverse movie programme and an easy online booking system, we aim to make every cinema visit enjoyable and memorable. Whether you''re planning a relaxing evening, a date night or a movie outing with friends, NordFrame Cinema is the perfect place to sit back, unwind and enjoy the magic of film.',
+    'info@nordframecinema.dk',
     '+45 12345678'
 WHERE NOT EXISTS (
     SELECT 1
     FROM Company
-    WHERE email = 'info@cinema.example'
+    WHERE email = 'info@nordframecinema.dk'
 );
 
 -- Add the demo company address
@@ -50,7 +52,7 @@ SET c.addressID = (
     ORDER BY a.addressID
     LIMIT 1
 )
-WHERE c.email = 'info@cinema.example'
+WHERE c.email = 'info@nordframecinema.dk'
   AND c.addressID IS NULL;
 
 
@@ -62,7 +64,7 @@ SELECT
     'Main cinema screening room',
     1
 FROM Company AS c
-WHERE c.email = 'info@cinema.example'
+WHERE c.email = 'info@nordframecinema.dk'
   AND NOT EXISTS (
       SELECT 1 FROM Venue AS v
       WHERE v.companyID = c.companyID
@@ -79,7 +81,7 @@ SELECT
     'The Last Signal',
     '2026-05-15',
     138,
-    'A mysterious signal leads a group of scientists to an abandoned coastal station.',
+    'When a mysterious transmission reaches a remote coastal research station, a team of scientists sets out to discover its origin. What begins as a routine investigation soon reveals secrets buried beneath the ocean. As the signal grows stronger, the team must decide how far they are willing to go to uncover the truth.',
     '12A',
     NULL
 WHERE NOT EXISTS (
@@ -111,7 +113,7 @@ CROSS JOIN (
     UNION ALL SELECT 9
     UNION ALL SELECT 10
 ) AS n
-WHERE c.email = 'info@cinema.example'
+WHERE c.email = 'info@nordframecinema.dk'
   AND v.name = 'Main Hall'
   AND NOT EXISTS (
       SELECT 1 FROM Seat AS existing
@@ -135,7 +137,7 @@ SELECT
 FROM Movie AS m
 JOIN Venue AS v ON v.name = 'Main Hall' AND v.isActive = 1
 JOIN Company AS c ON c.companyID = v.companyID
-WHERE c.email = 'info@cinema.example'
+WHERE c.email = 'info@nordframecinema.dk'
   AND m.title = 'The Last Signal'
   AND NOT EXISTS (
       SELECT 1 FROM Showing AS s
@@ -187,7 +189,7 @@ JOIN Venue AS v ON v.venueID = (
     JOIN Company AS c2 ON c2.companyID = v2.companyID
     WHERE v2.name = 'Main Hall'
       AND v2.isActive = 1
-      AND c2.email = 'info@cinema.example'
+      AND c2.email = 'info@nordframecinema.dk'
 )
 WHERE dates.startDateTime > NOW()
   AND NOT EXISTS (
@@ -216,7 +218,7 @@ CROSS JOIN (
     UNION ALL SELECT 6
     UNION ALL SELECT 7
 ) AS d
-WHERE c.email = 'info@cinema.example'
+WHERE c.email = 'info@nordframecinema.dk'
   AND NOT EXISTS (
       SELECT 1 FROM OpeningHour AS h
       WHERE h.companyID = c.companyID
@@ -227,30 +229,30 @@ WHERE c.email = 'info@cinema.example'
 INSERT INTO News (companyID, title, content, publishedAt, imageURL, isPublished)
 SELECT
     c.companyID,
-    'Welcome to Cinema',
-    'Check our movie program and book your tickets online.',
+    'Welcome to NordFrame Cinema',
+    'Welcome to NordFrame Cinema, where unforgettable stories come to life on the big screen. Our cinema brings together exciting adventures, emotional dramas, thrilling mysteries and entertaining films for the whole family. With a welcoming screening hall and a regularly updated movie program, there is always something new to discover. Explore our collection of films, find a convenient showing and reserve your tickets online.',
     NOW(),
     NULL,
     1
 FROM Company AS c
-WHERE c.email = 'info@cinema.example'
+WHERE c.email = 'info@nordframecinema.dk'
   AND NOT EXISTS (
       SELECT 1 FROM News AS n
       WHERE n.companyID = c.companyID
-        AND n.title = 'Welcome to Cinema'
+        AND n.title = 'Welcome to NordFrame Cinema'
   );
 
 -- 9) Quick verification queries
 -- These SELECT queries show the inserted / existing demo records
 SELECT c.companyID, c.name, c.email
 FROM Company AS c
-WHERE c.email = 'info@cinema.example';
+WHERE c.email = 'info@nordframecinema.dk';
 
 SELECT v.venueID, v.name, COUNT(s.seatID) AS seatCount
 FROM Venue AS v
 JOIN Company AS c ON c.companyID = v.companyID
 LEFT JOIN Seat AS s ON s.venueID = v.venueID
-WHERE c.email = 'info@cinema.example'
+WHERE c.email = 'info@nordframecinema.dk'
   AND v.name = 'Main Hall'
 GROUP BY v.venueID, v.name;
 
@@ -260,6 +262,6 @@ FROM Showing AS s
 JOIN Movie AS m ON m.movieID = s.movieID
 JOIN Venue AS v ON v.venueID = s.venueID
 JOIN Company AS c ON c.companyID = v.companyID
-WHERE c.email = 'info@cinema.example'
+WHERE c.email = 'info@nordframecinema.dk'
   AND m.title = 'The Last Signal'
 ORDER BY s.startDateTime;
